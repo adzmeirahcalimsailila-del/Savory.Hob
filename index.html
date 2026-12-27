@@ -1052,7 +1052,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signOut
+  signInWithEmailAndPassword, signOut,
+  GoogleAuthProvider, signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -1846,6 +1847,10 @@ function openAccountModal() {
     </form>
     <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="logout()">Logout</button>
   ` : `
+    <button class="btn btn-outline btn-block" type="button" onclick="handleGoogleSignIn()" style="margin-bottom:12px; font-weight:700;">
+      🌐 Continue with Google
+    </button>
+    <div style="text-align:center; font-size:.8rem; color:var(--muted); margin-bottom:10px;">— or use email —</div>
     <form onsubmit="submitAuth(event)">
       ${authMode==="register"?`<div class="form-group"><label>Full Name</label><input id="auName" required></div>`:""}
       <div class="form-group"><label>Email</label><input type="email" id="auEmail" required placeholder="savory.hobhr@gmail.com for Admin"></div>
@@ -1863,6 +1868,18 @@ function openAccountModal() {
 function toggleAuthMode() {
   authMode = authMode === "login" ? "register" : "login";
   openAccountModal();
+}
+
+async function handleGoogleSignIn() {
+  const provider = new GoogleAuthProvider();
+  try {
+    await signInWithPopup(auth, provider);
+    closeModal("accountModal");
+  } catch (err) {
+    if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+      alert(err.message || "Google sign-in failed.");
+    }
+  }
 }
 
 async function submitAuth(e) {
@@ -2398,7 +2415,7 @@ Object.assign(window, {
   cancelCustomerOrder, switchAdminTab, addProductAdmin, updateStock, deleteProduct,
   verifyPayment, updateOrderStatus, dismissNotification, toggleDiscount, markGmailAlertsSeen,
   updateProfile, logout, submitAuth, toggleAuthMode, toggleSupportPanel, sendSupportMessage,
-  sendAdminReply, manualResetOrdersAndReviews, handleAdminTyping
+  sendAdminReply, manualResetOrdersAndReviews, handleAdminTyping, handleGoogleSignIn
 });
 
 renderProducts();
@@ -2406,5 +2423,5 @@ renderReviews();
 renderCart();
 syncUI();
 </script>
-</body>
-</html>
+</body> 
+</html> 
