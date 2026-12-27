@@ -761,7 +761,7 @@
 
 Welcome to savory.hob!
 
-Savory.hob is a small business that started in August 05, 2024 with a simple dream: to share delicious products and bring happiness to every customer, one order at a time.
+Savory.hob is a small business that started in August 05, 2024 with a simple dream to share delicious products and bring happiness to every customer, one order at a time.
 
 As a small business owner, I may not be able to operate every day because I also have other priorities and responsibilities. Orders are accepted whenever time allows or whenever someone wishes to purchase from the shop. Even though this business operates on a flexible schedule, every order is still appreciated and handled with care.
 
@@ -1029,7 +1029,7 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
     <button class="close-btn" style="color:#fff;font-size:1.3rem;" onclick="toggleSupportPanel()">×</button>
   </div>
   <div class="support-body" id="supportMessages">
-    <div class="chat-msg bot">How may I help you?</div>
+    <div class="chat-msg bot">Welcome to savory.hob Support! How may I help you?</div>
   </div>
   <form class="support-foot" onsubmit="sendSupportMessage(event)">
     <div class="support-row">
@@ -1621,7 +1621,7 @@ function renderSupportChat() {
   const thread = state.supportChats.filter(m =>
     m.userEmail === email || (state.session && m.userUid === state.session.uid)
   );
-  let html = `<div class="chat-msg bot">How may I help you?</div>`;
+  let html = `<div class="chat-msg bot">Welcome to savory.hob Support! How may I help you?</div>`;
   thread.forEach(m => {
     const safeText = (m.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     if (m.sender === "customer") {
@@ -1852,7 +1852,7 @@ function openAccountModal() {
   } else if (accView === "choice") {
     document.getElementById("accTitle").textContent = "Sign In / Register";
     document.getElementById("accBody").innerHTML = `
-      <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px;text-align:center;">Pumili ng paraan para mag-sign in o gumawa ng account.</p>
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px;text-align:center;">Choose a method to sign in or create an account.</p>
       <button class="btn btn-outline btn-block" type="button" onclick="handleGoogleSignIn()" style="margin-bottom:14px; font-weight:700; padding:12px;">
         🌐 Continue with Google
       </button>
