@@ -1056,6 +1056,16 @@ import {
   GoogleAuthProvider, signInWithPopup
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+/* Extra style para sa chat visibility at word wrap (JS-injected, safe) */
+const extraChatStyle = document.createElement("style");
+extraChatStyle.textContent = `
+  .support-body { max-height: 360px !important; }
+  .chat-msg { word-break: break-word !important; white-space: pre-wrap !important; }
+  .admin-chat-thread::-webkit-scrollbar { width: 6px; }
+  .admin-chat-thread::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+`;
+document.head.appendChild(extraChatStyle);
+
 const firebaseConfig = {
   apiKey: "AIzaSyCRirW6BUEz0OMI5QTS64om110LZLupIfM",
   authDomain: "savory-hob.firebaseapp.com",
@@ -1144,6 +1154,7 @@ let toastTimer = null;
 let unsubs = [];
 let typingTimer = null;
 let adminTypingTimers = {};
+let forceAdminScrollBottom = false;
 
 document.getElementById("homeSection").style.backgroundImage = `url('${HERO_BG_URL}')`;
 document.getElementById("homeSection").style.backgroundPosition = "center 35%";
@@ -1621,7 +1632,7 @@ function renderSupportChat() {
   const thread = state.supportChats.filter(m =>
     m.userEmail === email || (state.session && m.userUid === state.session.uid)
   );
-  let html = `<div class="chat-msg bot">Welcome to savory.hob Support! How may I help you?</div>`;
+  let html = `<div class="chat-msg bot">How may I help you?</div>`;
   thread.forEach(m => {
     const safeText = (m.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     if (m.sender === "customer") {
@@ -1697,6 +1708,7 @@ async function sendAdminReply(userEmail, inputId) {
   const text = (input?.value || "").trim();
   if (!text) return alert("Please enter a reply message.");
   input.value = "";
+  forceAdminScrollBottom = true;
 
   const now = new Date().toLocaleString();
   const existing = state.supportChats.find(m => m.userEmail === userEmail);
@@ -1717,8 +1729,80 @@ async function sendAdminReply(userEmail, inputId) {
       createdAtMs: Date.now()
     });
   } catch (err) {
+    forceAdminScrollBottom = false;
     alert("Could not send reply: " + (err.message || err));
   }
+}
+
+/* ===== ADMIN CHAT STATE PRESERVATION (para hindi mabura ang tinatype at makita ang bagong msg) ===== */
+function captureAdminChatState() {
+  const stateObj = {
+    inputs: {},
+    focusedId: null,
+    selectionStart: null,
+    selectionEnd: null,
+    scrolls: {}
+  };
+  const active = document.activeElement;
+  if (active && active.id && active.id.startsWith("adminReply-")) {
+    stateObj.focusedId = active.id;
+    try {
+      stateObj.selectionStart = active.selectionStart;
+      stateObj.selectionEnd = active.selectionEnd;
+    } catch {}
+  }
+  document.querySelectorAll("[id^='adminReply-']").forEach(inp => {
+    stateObj.inputs[inp.id] = inp.value;
+  });
+  document.querySelectorAll("[data-chat-thread]").forEach(el => {
+    const key = el.getAttribute("data-chat-thread");
+    stateObj.scrolls[key] = {
+      scrollTop: el.scrollTop,
+      wasAtBottom: (el.scrollHeight - el.clientHeight - el.scrollTop) < 50
+    };
+  });
+  return stateObj;
+}
+
+function restoreAdminChatState(s) {
+  if (!s) return;
+  Object.entries(s.inputs).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  });
+  document.querySelectorAll("[data-chat-thread]").forEach(el => {
+    const key = el.getAttribute("data-chat-thread");
+    const info = s.scrolls[key];
+    if (forceAdminScrollBottom) {
+      el.scrollTop = el.scrollHeight;
+    } else if (info) {
+      if (info.wasAtBottom) el.scrollTop = el.scrollHeight;
+      else el.scrollTop = info.scrollTop;
+    } else {
+      el.scrollTop = el.scrollHeight;
+    }
+  });
+  if (forceAdminScrollBottom) forceAdminScrollBottom = false;
+  if (s.focusedId) {
+    const focused = document.getElementById(s.focusedId);
+    if (focused) {
+      focused.focus();
+      try {
+        if (s.selectionStart != null) focused.setSelectionRange(s.selectionStart, s.selectionEnd);
+      } catch {}
+    }
+  }
+}
+
+function updateAdminTypingIndicators() {
+  if (adminTab !== "notifications") return;
+  document.querySelectorAll("[data-admin-typing-uid]").forEach(el => {
+    const uid = el.getAttribute("data-admin-typing-uid");
+    const email = el.getAttribute("data-admin-typing-email") || "";
+    const tsObj = state.typingStatuses.find(t => t.id === uid || (email && t.userEmail === email));
+    const show = Boolean(tsObj && tsObj.customerTyping && isFreshTyping(tsObj.updatedAt));
+    el.style.display = show ? "inline-flex" : "none";
+  });
 }
 
 async function cancelCustomerOrder(docId) {
@@ -1852,7 +1936,7 @@ function openAccountModal() {
   } else if (accView === "choice") {
     document.getElementById("accTitle").textContent = "Sign In / Register";
     document.getElementById("accBody").innerHTML = `
-      <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px;text-align:center;">Choose a method to sign in or create an account.</p>
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px;text-align:center;">Pumili ng paraan para mag-sign in o gumawa ng account.</p>
       <button class="btn btn-outline btn-block" type="button" onclick="handleGoogleSignIn()" style="margin-bottom:14px; font-weight:700; padding:12px;">
         🌐 Continue with Google
       </button>
@@ -1994,6 +2078,9 @@ function renderAdmin() {
     <div class="stat-box"><span>Verified Revenue</span><strong>${peso(paidRev)}</strong></div>`;
 
   const box = document.getElementById("adminTabContent");
+  const isNotifTab = adminTab === "notifications";
+  const chatState = isNotifTab ? captureAdminChatState() : null;
+
   if (adminTab === "products") {
     box.innerHTML = `
       <form class="wide-card" style="padding:22px;margin-bottom:16px;" onsubmit="addProductAdmin(event)">
@@ -2048,16 +2135,14 @@ function renderAdmin() {
         const thread = isSupport ? state.supportChats.filter(c => c.userEmail === n.userEmail || (n.userUid && c.userUid === n.userUid)) : [];
         const targetUid = n.userUid || state.users.find(u => u.email === n.userEmail)?.uid || state.supportChats.find(c => c.userEmail === n.userEmail)?.userUid || "";
         const tsObj = state.typingStatuses.find(t => t.id === targetUid || (t.userEmail && n.userEmail && t.userEmail === n.userEmail));
-        const customerTypingHtml = (tsObj && tsObj.customerTyping && isFreshTyping(tsObj.updatedAt))
-          ? `<div class="typing-indicator" style="margin-top:4px;"><span></span><span></span><span></span></div>`
-          : "";
+        const customerTypingVisible = Boolean(tsObj && tsObj.customerTyping && isFreshTyping(tsObj.updatedAt));
         const threadHtml = isSupport ? `
-          <div style="margin-top:8px;padding:8px 10px;background:var(--cream);border:1px solid var(--line);border-radius:10px;max-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;">
-            ${thread.map(m => `<div style="font-size:.78rem;align-self:${m.sender==='admin'?'flex-end':'flex-start'};background:${m.sender==='admin'?'var(--forest)':'#fff'};color:${m.sender==='admin'?'#fff':'var(--ink)'};padding:4px 9px;border-radius:8px;border:1px solid var(--line);"><strong>${m.sender==='admin'?'Admin':(m.userName||'Customer')}:</strong> ${(m.text||'').replace(/</g,'&lt;')}</div>`).join("")}
-            ${customerTypingHtml}
+          <div class="admin-chat-thread" data-chat-thread="${n.id}" style="margin-top:8px;padding:10px 12px;background:var(--cream);border:1px solid var(--line);border-radius:10px;min-height:100px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;word-break:break-word;">
+            ${thread.map(m => `<div style="font-size:.82rem;align-self:${m.sender==='admin'?'flex-end':'flex-start'};background:${m.sender==='admin'?'var(--forest)':'#fff'};color:${m.sender==='admin'?'#fff':'var(--ink)'};padding:6px 10px;border-radius:8px;border:1px solid var(--line);word-break:break-word;white-space:pre-wrap;max-width:85%;"><strong>${m.sender==='admin'?'Admin':(m.userName||'Customer')}:</strong> ${(m.text||'').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div>`).join("")}
+            <div class="typing-indicator" data-admin-typing-uid="${targetUid}" data-admin-typing-email="${n.userEmail || ''}" style="margin-top:4px; display:${customerTypingVisible ? 'inline-flex' : 'none'};"><span></span><span></span><span></span></div>
           </div>
-          <div style="display:flex;gap:6px;margin-top:8px;">
-            <input id="adminReply-${n.id}" placeholder="Type reply to customer..." style="flex:1;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;" oninput="handleAdminTyping('${targetUid}')">
+          <div style="display:flex;gap:6px;margin-top:8px;align-items:flex-end;">
+            <textarea id="adminReply-${n.id}" rows="2" placeholder="Type reply to customer... (Enter to send, Shift+Enter new line)" style="flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.84rem;resize:vertical;min-height:44px;max-height:130px;font-family:inherit;line-height:1.4;" oninput="handleAdminTyping('${targetUid}')" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAdminReply('${n.userEmail}','adminReply-${n.id}');}"></textarea>
             <button class="btn btn-forest btn-sm" type="button" onclick="sendAdminReply('${n.userEmail}','adminReply-${n.id}')">Send</button>
           </div>` : "";
         return `<tr>
@@ -2073,6 +2158,12 @@ function renderAdmin() {
       ${state.discounts.map(d=>`<tr><td><strong>${d.code}</strong></td><td>${d.percent}%</td><td>${peso(d.minSpend)}</td><td><button class="btn btn-outline btn-sm" onclick="toggleDiscount('${d.docId}',${d.active})">${d.active?"Active":"Disabled"}</button></td></tr>`).join("")}
     </tbody></table></div>`;
   }
+
+  if (isNotifTab) {
+    restoreAdminChatState(chatState);
+    updateAdminTypingIndicators();
+  }
+
   const nBadge = document.getElementById("adminNotifBadge");
   if (nBadge) nBadge.textContent = (state.notifications || []).length;
 }
@@ -2352,7 +2443,7 @@ function attachAdminListeners() {
 
   const uTyping = onSnapshot(collection(db, "typingStatus"), snap => {
     state.typingStatuses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (adminTab === "notifications") renderAdmin();
+    if (adminTab === "notifications") updateAdminTypingIndicators();
   }, err => console.warn("admin typing:", err));
 
   unsubs.push(uOrders, uUsers, uNotifs, uAlerts, uChats, uTyping);
