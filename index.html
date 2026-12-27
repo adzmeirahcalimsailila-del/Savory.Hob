@@ -30,7 +30,6 @@
   button, input, select, textarea { font-family: inherit; }
   .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 
-  /* HEADER */
   header {
     position: sticky; top: 0; z-index: 120;
     background: rgba(250,247,242,.97);
@@ -61,7 +60,6 @@
     padding: 0 4px; border: 2px solid var(--white);
   }
 
-  /* TikTok Shop Add-to-Cart animation */
   @keyframes cartPop {
     0% { transform: scale(1); }
     25% { transform: scale(1.32) rotate(-10deg); box-shadow: 0 0 0 8px rgba(200,155,60,.35); }
@@ -93,15 +91,6 @@
   }
   .cart-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Customer Support Chat Widget */
-  .support-fab {
-    position: fixed; right: 22px; bottom: 22px; z-index: 320;
-    background: var(--forest); color: #fff; border: 2px solid var(--gold);
-    border-radius: 999px; padding: 12px 18px; font-size: .86rem; font-weight: 800;
-    box-shadow: 0 14px 30px -10px rgba(0,0,0,.45); cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px; transition: transform .18s ease;
-  }
-  .support-fab:hover { transform: translateY(-2px); background: var(--forest-mid); }
   .support-panel {
     position: fixed; right: 22px; bottom: 24px; width: 340px; max-width: calc(100vw - 32px);
     background: var(--white); border: 1px solid var(--line); border-radius: 20px;
@@ -138,12 +127,10 @@
   .btn-sm { padding: 7px 12px; font-size: .78rem; }
   .btn-block { width: 100%; border-radius: 12px; padding: 11px; }
 
-  /* SLIDES */
   .page-slide { display: none; min-height: calc(100vh - 74px); }
   .page-slide.active { display: block; animation: fadeIn .25s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* HERO */
   .hero {
     position: relative;
     color: var(--white);
@@ -183,14 +170,12 @@
     font-size: .86rem; color: var(--ink); margin-bottom: 14px;
   }
 
-  /* SECTIONS */
   section { padding: 36px 0; }
   .alt-bg { background: var(--beige); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .section-head { text-align: center; margin-bottom: 18px; }
   .section-head h2 { font-family: Georgia, serif; font-size: 2.15rem; color: var(--forest); margin-bottom: 8px; }
   .section-head p { color: var(--muted); font-size: .95rem; }
 
-  /* WIDER CARDS */
   .wide-card {
     width: 100%;
     max-width: 1080px;
@@ -208,7 +193,6 @@
   }
   .wide-card p { font-size: 1.04rem; line-height: 1.6; color: var(--ink); }
 
-  /* About Us */
   .about-decor {
     display: flex; justify-content: center; align-items: center; gap: 10px;
     margin: 4px auto 14px;
@@ -269,7 +253,6 @@
   .promise-card h3 { font-family: Georgia, serif; color: var(--forest); font-size: 1.2rem; margin-bottom: 8px; }
   .promise-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
 
-  /* SHOP */
   .filter-bar {
     display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: flex-start;
     background: var(--white); border: 1px solid var(--line); padding: 12px 16px;
@@ -305,7 +288,6 @@
   .card-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
   .card-actions .btn-sm { padding: 5px 8px; font-size: .7rem; }
 
-  /* REVIEWS */
   .doc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
   .doc-card {
     background: var(--white); border: 1px solid var(--line); border-radius: 16px;
@@ -330,20 +312,7 @@
     color: var(--ink);
     background: rgba(255,255,255,.92);
   }
-  #slide-reviews #reviewsGrid > p {
-    border: none;
-    background: transparent;
-    color: #FFFFFF !important;
-    text-shadow: 0 2px 8px rgba(0,0,0,.65);
-    font-weight: 600;
-    padding: 12px 18px;
-    text-align: center;
-    margin: 0;
-    white-space: nowrap;
-    overflow-x: auto;
-  }
 
-  /* REVIEWS LAYOUT */
   .rev-list {
     display: flex;
     flex-direction: column;
@@ -427,7 +396,6 @@
     font-style: normal !important;
   }
 
-  /* CUSTOM "UPLOAD PHOTO" BUTTON */
   .upload-photo-wrap {
     display: flex;
     align-items: center;
@@ -460,7 +428,6 @@
   }
   .upload-photo-input { display: none; }
 
-  /* ADMIN */
   .admin-banner {
     background: linear-gradient(125deg, rgba(28,43,38,.95), rgba(37,82,69,.92));
     color: #fff;
@@ -522,7 +489,6 @@
   tbody tr:hover { background: rgba(245,235,210,.32); }
   body.admin-mode footer { display: none; }
 
-  /* MODALS */
   .overlay {
     position: fixed; inset: 0; background: rgba(20,35,30,.62);
     display: none; align-items: center; justify-content: center; z-index: 250; padding: 16px;
@@ -550,7 +516,6 @@
   }
   .proof-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 
-  /* FOOTER */
   footer {
     background: var(--forest); color: rgba(255,255,255,.9);
     padding: 46px 0 32px; font-size: .9rem;
@@ -661,7 +626,6 @@
     backdrop-filter: blur(6px);
   }
 
-  /* Track Orders */
   .track-card {
     background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(250,247,242,.95));
     border: 1px solid var(--line);
@@ -737,7 +701,6 @@
 
 <div class="cart-toast" id="cartToast">Added to cart!</div>
 
-<!-- SLIDE 1: HOME -->
 <div class="page-slide active" id="slide-home">
   <section class="hero" id="homeSection" style="background-image: url('bg2.jpg');">
     <div class="container hero-inner">
@@ -834,7 +797,6 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </section>
 </div>
 
-<!-- SLIDE 2: SHOP -->
 <div class="page-slide" id="slide-shop">
   <section>
     <div class="container">
@@ -860,7 +822,6 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </section>
 </div>
 
-<!-- SLIDE 3: REVIEWS -->
 <div class="page-slide" id="slide-reviews">
   <section>
     <div class="container">
@@ -911,7 +872,6 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </section>
 </div>
 
-<!-- SLIDE 4: TRACK ORDERS -->
 <div class="page-slide" id="slide-track">
   <section class="alt-bg">
     <div class="container">
@@ -924,7 +884,6 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </section>
 </div>
 
-<!-- SLIDE 5: ADMIN -->
 <div class="page-slide" id="slide-admin">
   <section class="alt-bg">
     <div class="container">
@@ -949,7 +908,6 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </section>
 </div>
 
-<!-- FOOTER -->
 <footer id="footerContact">
   <div class="container">
     <div class="footer-grid">
@@ -971,7 +929,6 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </div>
 </footer>
 
-<!-- MODALS -->
 <div class="overlay" id="accountModal">
   <div class="modal">
     <div class="modal-head">
@@ -1056,7 +1013,31 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
   </form>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
+  onSnapshot, query, where, getDocs, getDoc, increment
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCRirW6BUEz0OMI5QTS64om110LZLupIfM",
+  authDomain: "savory-hob.firebaseapp.com",
+  projectId: "savory-hob",
+  storageBucket: "savory-hob.firebasestorage.app",
+  messagingSenderId: "1030780436621",
+  appId: "1:1030780436621:web:218a00bfcb51aacf9122c4",
+  measurementId: "G-GCBFE6RFXG"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
 const HERO_BG_URL = "bg2.jpg";
 
 const FEEDBACK_DOCS = [
@@ -1082,46 +1063,7 @@ const EMAILJS_CONFIG = {
   toEmail: "asliaharonsailila@gmail.com"
 };
 
-async function sendOrderEmailNotification(order) {
-  if (!EMAILJS_CONFIG.enabled) return { sent: false, reason: "not_configured" };
-  if (
-    !EMAILJS_CONFIG.publicKey || EMAILJS_CONFIG.publicKey.startsWith("YOUR_") ||
-    !EMAILJS_CONFIG.serviceId || EMAILJS_CONFIG.serviceId.startsWith("YOUR_") ||
-    !EMAILJS_CONFIG.templateId || EMAILJS_CONFIG.templateId.startsWith("YOUR_")
-  ) {
-    return { sent: false, reason: "missing_keys" };
-  }
-  const itemsSummary = (order.items || []).map(i => `${i.name} x${i.qty} (${peso(i.price * i.qty)})`).join("\n");
-  try {
-    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        service_id: EMAILJS_CONFIG.serviceId,
-        template_id: EMAILJS_CONFIG.templateId,
-        user_id: EMAILJS_CONFIG.publicKey,
-        template_params: {
-          to_email: EMAILJS_CONFIG.toEmail,
-          order_id: order.id,
-          customer_name: order.name,
-          fb_name: order.fbName || "-",
-          phone: order.phone || "-",
-          payment_method: order.paymentMethod,
-          payment_status: order.paymentStatus,
-          gcash_ref: order.gcashRef || "-",
-          total: peso(order.total),
-          items: itemsSummary,
-          pickup_address: order.address,
-          created_at: order.createdAt
-        }
-      })
-    });
-    return { sent: res.ok, status: res.status };
-  } catch (err) {
-    return { sent: false, reason: err?.message || "network_error" };
-  }
-}
-
+const ADMIN_EMAILS = ["savory.hobhr@gmail.com", "asliaharonsailila@gmail.com"];
 const ADMIN_EMAIL = "savory.hobhr@gmail.com";
 const SHOP_CATEGORIES = ["Normal tubs", "Medium Tray", "Big Tray"];
 
@@ -1145,35 +1087,40 @@ const DEFAULT_DISCOUNTS = [
   { code:"HOB50", percent:15, minSpend:500, active:true }
 ];
 
-// RESET ORDERS & REVIEWS
-let state = JSON.parse(localStorage.getItem("sh_v11") || "null") || {
-  products: DEFAULT_PRODUCTS,
-  discounts: DEFAULT_DISCOUNTS,
+let state = {
+  products: [],
+  discounts: [],
   users: [],
   session: null,
   cart: [],
   favorites: [],
   orders: [],
-  reviews: []
+  reviews: [],
+  notifications: [],
+  gmailAlerts: [],
+  supportChats: [],
+  lastEmailNotify: null
 };
-
-// Force reset orders and reviews on load (keep products, users, etc.)
-state.orders = [];
-state.reviews = [];
-state.notifications = [];
-state.gmailAlerts = [];
-state.supportChats = [];
 
 let cardQty = {};
 let authMode = "login";
 let adminTab = "products";
 let toastTimer = null;
+let unsubs = [];
 
 document.getElementById("homeSection").style.backgroundImage = `url('${HERO_BG_URL}')`;
 document.getElementById("homeSection").style.backgroundPosition = "center 35%";
 
 const peso = n => "₱" + Number(n || 0).toFixed(2);
-function save() { localStorage.setItem("sh_v11", JSON.stringify(state)); syncBadges(); }
+
+function isAdminEmail(email) {
+  return ADMIN_EMAILS.includes((email || "").toLowerCase());
+}
+
+function isAdminSession() {
+  return Boolean(state.session && isAdminEmail(state.session.email));
+}
+
 function openModal(id) { document.getElementById(id).classList.add("open"); }
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 function scrollToFooter() { document.getElementById("footerContact").scrollIntoView({ behavior: "smooth" }); }
@@ -1231,7 +1178,7 @@ function goSlide(slideName, scrollTargetId = null, clickedLink = null) {
     if (autoLink) autoLink.classList.add("active");
   }
 
-  document.body.classList.toggle("admin-mode", slideName === "admin" && state.session && state.session.email === ADMIN_EMAIL);
+  document.body.classList.toggle("admin-mode", slideName === "admin" && isAdminSession());
   if (slideName === "track") renderTrackOrders();
   if (slideName === "reviews") renderReviews();
   if (slideName === "admin") renderAdmin();
@@ -1243,6 +1190,18 @@ function goSlide(slideName, scrollTargetId = null, clickedLink = null) {
     }, 30);
   } else {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+async function saveUserPrefs() {
+  if (!state.session || !state.session.uid) return;
+  try {
+    await setDoc(doc(db, "users", state.session.uid), {
+      cart: state.cart,
+      favorites: state.favorites
+    }, { merge: true });
+  } catch (err) {
+    console.warn("Prefs sync failed:", err);
   }
 }
 
@@ -1282,22 +1241,33 @@ function productCardHTML(p) {
 }
 
 function renderProducts() {
-  const cat = document.getElementById("categoryFilter").value;
-  const sort = document.getElementById("priceSort").value;
-  let list = state.products.filter(p => cat === "All" || p.category === cat);
+  const catEl = document.getElementById("categoryFilter");
+  const sortEl = document.getElementById("priceSort");
+  const cat = catEl ? catEl.value : "All";
+  const sort = sortEl ? sortEl.value : "default";
+  const source = state.products.length ? state.products : DEFAULT_PRODUCTS;
+  let list = source.filter(p => cat === "All" || p.category === cat);
   if (sort === "asc") list.sort((a,b)=>a.price-b.price);
   if (sort === "desc") list.sort((a,b)=>b.price-a.price);
   document.getElementById("shopGrid").innerHTML = list.length ? list.map(productCardHTML).join("") : "<p>No products in this category yet.</p>";
-  document.getElementById("revProduct").innerHTML = state.products.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+  const revProd = document.getElementById("revProduct");
+  if (revProd) {
+    revProd.innerHTML = source.map(p => `<option value="${p.name}">${p.name}</option>`).join("");
+  }
 }
 
 function toggleFavorite(id) {
   if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x=>x!==id);
   else state.favorites.push(id);
-  save(); renderProducts(); renderFavorites();
+  saveUserPrefs();
+  renderProducts();
+  renderFavorites();
+  syncBadges();
 }
+
 function renderFavorites() {
-  const items = state.products.filter(p=>state.favorites.includes(p.id));
+  const source = state.products.length ? state.products : DEFAULT_PRODUCTS;
+  const items = source.filter(p=>state.favorites.includes(p.id));
   document.getElementById("favoriteBody").innerHTML = items.length ? items.map(p=>`
     <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:8px;">
       <div><strong>${p.name}</strong><br><small>${peso(p.price)}</small></div>
@@ -1319,26 +1289,36 @@ function requireAccount() {
 
 function addToCart(id, directCheckout = false, btnEl = null) {
   if (!requireAccount()) return;
-  const p = state.products.find(x=>x.id===id);
+  const source = state.products.length ? state.products : DEFAULT_PRODUCTS;
+  const p = source.find(x=>x.id===id);
   const qtyToAdd = cardQty[id] || 1;
   if (!p || p.stock <= 0) return alert("Out of stock.");
   const found = state.cart.find(c=>c.id===id);
   if (found) found.qty = Math.min(p.stock, found.qty + qtyToAdd);
   else state.cart.push({ id:p.id, name:p.name, price:p.price, qty:Math.min(p.stock, qtyToAdd) });
-  save(); renderCart(); renderCheckout();
+  saveUserPrefs();
+  renderCart();
+  renderCheckout();
+  syncBadges();
   const imgEl = btnEl ? btnEl.closest(".prod-card")?.querySelector("img") : null;
   triggerCartAnimation(`${p.name} added to cart`, imgEl);
   if (directCheckout) openCheckoutModal();
 }
+
 function changeCartQty(id, delta) {
   const item = state.cart.find(c=>c.id===id);
-  const prod = state.products.find(p=>p.id===id);
+  const source = state.products.length ? state.products : DEFAULT_PRODUCTS;
+  const prod = source.find(p=>p.id===id);
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) state.cart = state.cart.filter(c=>c.id!==id);
   else if (prod && item.qty > prod.stock) item.qty = prod.stock;
-  save(); renderCart(); renderCheckout();
+  saveUserPrefs();
+  renderCart();
+  renderCheckout();
+  syncBadges();
 }
+
 function renderCart() {
   const total = state.cart.reduce((s,c)=>s+c.price*c.qty,0);
   document.getElementById("cartItems").innerHTML = state.cart.length ? state.cart.map(c=>`
@@ -1354,6 +1334,7 @@ function renderCart() {
   const btn = document.getElementById("proceedCheckoutBtn");
   if (btn) btn.disabled = state.cart.length === 0;
 }
+
 function renderCheckout() {
   const total = state.cart.reduce((s,c)=>s+c.price*c.qty,0);
   document.getElementById("checkoutItems").innerHTML = state.cart.length ? state.cart.map(c=>`
@@ -1368,6 +1349,7 @@ function renderCheckout() {
   document.getElementById("checkoutSummary").textContent = `Total: ${peso(total)}`;
   if (!state.cart.length) closeModal("checkoutModal");
 }
+
 function openCheckoutModal() {
   if (!requireAccount()) return;
   if (!state.cart.length) return alert("Your cart is empty.");
@@ -1379,6 +1361,7 @@ function openCheckoutModal() {
   closeModal("cartModal");
   openModal("checkoutModal");
 }
+
 function toggleGcashFields() {
   const isGcash = document.getElementById("coPayment").value === "GCash";
   document.getElementById("gcashBox").style.display = isGcash ? "block" : "none";
@@ -1389,21 +1372,79 @@ function toggleGcashFields() {
   if (ph) ph.required = !isGcash;
 }
 
-function readFileAsDataURL(file) {
+function compressImageFile(file, maxWidth = 800, quality = 0.72) {
   return new Promise((res, rej) => {
     if (!file) return res("");
     if (!file.type.startsWith("image/")) return rej(new Error("Please select an image file."));
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = () => rej(new Error("Could not read the selected image."));
-    r.readAsDataURL(file);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxWidth) {
+          h = Math.round(h * (maxWidth / w));
+          w = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        res(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => rej(new Error("Could not read the selected image."));
+      img.src = reader.result;
+    };
+    reader.onerror = () => rej(new Error("Could not read the selected file."));
+    reader.readAsDataURL(file);
   });
 }
 
-function checkoutOrder(e) {
+async function sendOrderEmailNotification(order) {
+  if (!EMAILJS_CONFIG.enabled) return { sent: false, reason: "not_configured" };
+  if (
+    !EMAILJS_CONFIG.publicKey || EMAILJS_CONFIG.publicKey.startsWith("YOUR_") ||
+    !EMAILJS_CONFIG.serviceId || EMAILJS_CONFIG.serviceId.startsWith("YOUR_") ||
+    !EMAILJS_CONFIG.templateId || EMAILJS_CONFIG.templateId.startsWith("YOUR_")
+  ) {
+    return { sent: false, reason: "missing_keys" };
+  }
+  const itemsSummary = (order.items || []).map(i => `${i.name} x${i.qty} (${peso(i.price * i.qty)})`).join("\n");
+  try {
+    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: EMAILJS_CONFIG.serviceId,
+        template_id: EMAILJS_CONFIG.templateId,
+        user_id: EMAILJS_CONFIG.publicKey,
+        template_params: {
+          to_email: EMAILJS_CONFIG.toEmail,
+          order_id: order.id,
+          customer_name: order.name,
+          fb_name: order.fbName || "-",
+          phone: order.phone || "-",
+          payment_method: order.paymentMethod,
+          payment_status: order.paymentStatus,
+          gcash_ref: order.gcashRef || "-",
+          total: peso(order.total),
+          items: itemsSummary,
+          pickup_address: order.address,
+          created_at: order.createdAt
+        }
+      })
+    });
+    return { sent: res.ok, status: res.status };
+  } catch (err) {
+    return { sent: false, reason: err?.message || "network_error" };
+  }
+}
+
+async function checkoutOrder(e) {
   e.preventDefault();
   if (!requireAccount()) return;
   if (!state.cart.length) return alert("Your cart is empty.");
+
   const method = document.getElementById("coPayment").value;
   const fbName = (document.getElementById("coFbName")?.value || "").trim();
   const codPhone = (document.getElementById("coPhone")?.value || "").trim();
@@ -1415,19 +1456,23 @@ function checkoutOrder(e) {
     if (!codPhone) return alert("Please enter your Contact Number for COD verification.");
   }
   if (method === "GCash" && !ref) return alert("Please enter GCash reference number.");
+
+  for (const c of state.cart) {
+    const prod = state.products.find(p => p.id === c.id);
+    if (prod && prod.stock < c.qty) {
+      return alert(`Sorry, not enough stock for ${c.name}.`);
+    }
+  }
+
   const total = state.cart.reduce((s,c)=>s+c.price*c.qty,0);
-
-  state.cart.forEach(c => {
-    const prod = state.products.find(p=>p.id===c.id);
-    if (prod) prod.stock = Math.max(0, prod.stock - c.qty);
-  });
-
   const phoneFinal = method === "COD" ? codPhone : (gcashPhone || codPhone || (state.session ? (state.session.phone || "") : ""));
   const customerName = method === "COD" ? fbName : (state.session ? state.session.name : "Customer");
+  const orderDocRef = doc(collection(db, "orders"));
 
   const newOrder = {
     id: "SH-" + Math.floor(10000 + Math.random()*90000),
-    userEmail: state.session ? state.session.email : "guest",
+    userUid: state.session.uid,
+    userEmail: state.session.email || "guest",
     name: customerName,
     fbName: fbName,
     phone: phoneFinal,
@@ -1439,49 +1484,57 @@ function checkoutOrder(e) {
     orderStatus: "Pending",
     gcashRef: ref,
     proofData: "",
-    createdAt: new Date().toLocaleString()
+    createdAt: new Date().toLocaleString(),
+    createdAtMs: Date.now()
   };
-  state.orders.unshift(newOrder);
 
-  state.notifications = state.notifications || [];
-  state.notifications.unshift({
-    id: "n" + Date.now(),
-    type: "New Order",
-    text: `Order #${newOrder.id} from ${newOrder.name} (${newOrder.phone || "No phone"}) — ${peso(newOrder.total)} (${newOrder.paymentMethod})`,
-    createdAt: newOrder.createdAt,
-    read: false
-  });
+  try {
+    await setDoc(orderDocRef, newOrder);
 
-  const itemsText = newOrder.items.map(i => `- ${i.name} x${i.qty}`).join("%0A");
-  const mailSubject = encodeURIComponent(`[savory.hob] New Order #${newOrder.id} - ${newOrder.name}`);
-  const mailBody = `New order received!%0A%0AOrder ID: #${newOrder.id}%0ACustomer: ${encodeURIComponent(newOrder.name)}%0AFB Name: ${encodeURIComponent(newOrder.fbName || "-")}%0APhone: ${encodeURIComponent(newOrder.phone || "-")}%0APayment: ${encodeURIComponent(newOrder.paymentMethod)}${newOrder.gcashRef ? " (Ref: " + encodeURIComponent(newOrder.gcashRef) + ")" : ""}%0ATotal: ${encodeURIComponent(peso(newOrder.total))}%0A%0AItems:%0A${itemsText}%0A%0APickup: ${encodeURIComponent(newOrder.address)}`;
-  const gmailUrl = `mailto:${ADMIN_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+    for (const c of state.cart) {
+      await updateDoc(doc(db, "products", c.id), { stock: increment(-c.qty) }).catch(console.warn);
+    }
 
-  state.cart = [];
-  document.getElementById("coRef").value = "";
-  if (document.getElementById("coFbName")) document.getElementById("coFbName").value = "";
-  if (document.getElementById("coPhone")) document.getElementById("coPhone").value = "";
-  if (document.getElementById("coGcashPhone")) document.getElementById("coGcashPhone").value = "";
-  save(); renderProducts(); renderCart(); renderAdmin(); closeModal("checkoutModal");
-  goSlide("track");
-  state.gmailAlerts = state.gmailAlerts || [];
-  state.gmailAlerts.unshift({
-    id: "g" + Date.now(),
-    orderId: newOrder.id,
-    customer: newOrder.name,
-    phone: newOrder.phone || "-",
-    total: peso(newOrder.total),
-    method: newOrder.paymentMethod,
-    createdAt: newOrder.createdAt,
-    gmailUrl,
-    seen: false
-  });
-  sendOrderEmailNotification(newOrder).then(info => {
-    state.lastEmailNotify = info;
-    save();
-    renderAdminGmailAlert();
-  });
-  save();
+    const itemsText = newOrder.items.map(i => `- ${i.name} x${i.qty}`).join("%0A");
+    const mailSubject = encodeURIComponent(`[savory.hob] New Order #${newOrder.id} - ${newOrder.name}`);
+    const mailBody = `New order received!%0A%0AOrder ID: #${newOrder.id}%0ACustomer: ${encodeURIComponent(newOrder.name)}%0AFB Name: ${encodeURIComponent(newOrder.fbName || "-")}%0APhone: ${encodeURIComponent(newOrder.phone || "-")}%0APayment: ${encodeURIComponent(newOrder.paymentMethod)}${newOrder.gcashRef ? " (Ref: " + encodeURIComponent(newOrder.gcashRef) + ")" : ""}%0ATotal: ${encodeURIComponent(peso(newOrder.total))}%0A%0AItems:%0A${itemsText}%0A%0APickup: ${encodeURIComponent(newOrder.address)}`;
+    const gmailUrl = `mailto:${ADMIN_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+
+    await addDoc(collection(db, "notifications"), {
+      type: "New Order",
+      text: `Order #${newOrder.id} from ${newOrder.name} (${newOrder.phone || "No phone"}) — ${peso(newOrder.total)} (${newOrder.paymentMethod})`,
+      createdAt: newOrder.createdAt,
+      read: false
+    });
+
+    await addDoc(collection(db, "gmailAlerts"), {
+      orderId: newOrder.id,
+      customer: newOrder.name,
+      phone: newOrder.phone || "-",
+      total: peso(newOrder.total),
+      method: newOrder.paymentMethod,
+      createdAt: newOrder.createdAt,
+      gmailUrl,
+      seen: false
+    });
+
+    sendOrderEmailNotification(newOrder).catch(console.warn);
+
+    state.cart = [];
+    await saveUserPrefs();
+
+    document.getElementById("coRef").value = "";
+    if (document.getElementById("coFbName")) document.getElementById("coFbName").value = "";
+    if (document.getElementById("coPhone")) document.getElementById("coPhone").value = "";
+    if (document.getElementById("coGcashPhone")) document.getElementById("coGcashPhone").value = "";
+
+    renderCart();
+    closeModal("checkoutModal");
+    goSlide("track");
+  } catch (err) {
+    console.error(err);
+    alert("Could not place order: " + (err.message || err));
+  }
 }
 
 function getCurrentChatEmail() {
@@ -1492,8 +1545,9 @@ function renderSupportChat() {
   const body = document.getElementById("supportMessages");
   if (!body) return;
   const email = getCurrentChatEmail();
-  state.supportChats = state.supportChats || [];
-  const thread = state.supportChats.filter(m => m.userEmail === email);
+  const thread = state.supportChats.filter(m =>
+    m.userEmail === email || (state.session && m.userUid === state.session.uid)
+  );
   let html = `<div class="chat-msg bot">How may I help you?</div>`;
   thread.forEach(m => {
     const safeText = (m.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1516,85 +1570,94 @@ function toggleSupportPanel() {
   }
 }
 
-function sendSupportMessage(e) {
+async function sendSupportMessage(e) {
   e.preventDefault();
+  if (!state.session) {
+    alert("Please sign in first to message support.");
+    openAccountModal();
+    return;
+  }
   const input = document.getElementById("supportInput");
   const text = (input.value || "").trim();
   if (!text) return;
   input.value = "";
 
-  const userEmail = getCurrentChatEmail();
-  const senderName = state.session ? state.session.name : "Guest Customer";
+  const senderName = state.session.name || "Customer";
   const now = new Date().toLocaleString();
 
-  state.supportChats = state.supportChats || [];
-  state.supportChats.push({
-    id: "m" + Date.now(),
-    userEmail,
-    userName: senderName,
-    sender: "customer",
-    text,
-    createdAt: now
-  });
+  try {
+    await addDoc(collection(db, "supportChats"), {
+      userUid: state.session.uid,
+      userEmail: state.session.email,
+      userName: senderName,
+      sender: "customer",
+      text,
+      createdAt: now,
+      createdAtMs: Date.now()
+    });
 
-  state.notifications = state.notifications || [];
-  state.notifications.unshift({
-    id: "n" + Date.now(),
-    type: "Support Message",
-    userEmail,
-    userName: senderName,
-    text: `${senderName} (${userEmail}): "${text}"`,
-    createdAt: now,
-    read: false
-  });
-
-  save();
-  renderSupportChat();
-  renderAdmin();
+    await addDoc(collection(db, "notifications"), {
+      type: "Support Message",
+      userUid: state.session.uid,
+      userEmail: state.session.email,
+      userName: senderName,
+      text: `${senderName} (${state.session.email}): "${text}"`,
+      createdAt: now,
+      read: false
+    });
+  } catch (err) {
+    alert("Could not send message: " + (err.message || err));
+  }
 }
 
-function sendAdminReply(userEmail, inputId) {
+async function sendAdminReply(userEmail, inputId) {
   const input = document.getElementById(inputId);
   const text = (input?.value || "").trim();
   if (!text) return alert("Please enter a reply message.");
   input.value = "";
 
   const now = new Date().toLocaleString();
-  state.supportChats = state.supportChats || [];
   const existing = state.supportChats.find(m => m.userEmail === userEmail);
-  state.supportChats.push({
-    id: "m" + Date.now(),
-    userEmail,
-    userName: existing ? existing.userName : userEmail,
-    sender: "admin",
-    text,
-    createdAt: now
-  });
-
-  save();
-  renderAdmin();
-  renderSupportChat();
+  try {
+    await addDoc(collection(db, "supportChats"), {
+      userUid: existing?.userUid || "",
+      userEmail,
+      userName: existing?.userName || userEmail,
+      sender: "admin",
+      text,
+      createdAt: now,
+      createdAtMs: Date.now()
+    });
+  } catch (err) {
+    alert("Could not send reply: " + (err.message || err));
+  }
 }
 
-function cancelCustomerOrder(orderId) {
-  const order = state.orders.find(o => o.id === orderId);
+async function cancelCustomerOrder(docId) {
+  const order = state.orders.find(o => o.docId === docId || o.id === docId);
   if (!order) return;
   if (order.orderStatus !== "Pending") {
     return alert("This order is already " + order.orderStatus + " and can no longer be cancelled.");
   }
-  order.orderStatus = "Cancelled";
-  order.items.forEach(item => {
-    const prod = state.products.find(p => p.id === item.id);
-    if (prod) prod.stock += item.qty;
-  });
-  save();
-  renderProducts();
-  renderTrackOrders();
-  renderAdmin();
+  try {
+    await updateDoc(doc(db, "orders", order.docId), { orderStatus: "Cancelled" });
+    for (const item of order.items) {
+      await updateDoc(doc(db, "products", item.id), { stock: increment(item.qty) }).catch(console.warn);
+    }
+  } catch (err) {
+    alert("Could not cancel order: " + (err.message || err));
+  }
 }
 
 function renderTrackOrders() {
-  const myOrders = state.orders.filter(o => !state.session || o.userEmail === state.session.email || state.session.email === ADMIN_EMAIL);
+  const myOrders = isAdminSession()
+    ? state.orders
+    : state.orders.filter(o =>
+        !state.session ||
+        o.userUid === state.session.uid ||
+        o.userEmail === state.session.email
+      );
+
   const container = document.getElementById("trackOrdersContainer");
   if (!myOrders.length) {
     container.innerHTML = `<div class="track-empty">No orders found yet. Once you place an order, it will appear here with its live status.</div>`;
@@ -1615,22 +1678,22 @@ function renderTrackOrders() {
       <div class="track-foot">
         <span class="track-total">Total: ${peso(o.total)}</span>
         ${o.orderStatus === "Pending"
-          ? `<button class="btn btn-outline btn-sm" type="button" onclick="cancelCustomerOrder('${o.id}')">Cancel Order</button>`
+          ? `<button class="btn btn-outline btn-sm" type="button" onclick="cancelCustomerOrder('${o.docId}')">Cancel Order</button>`
           : `<span style="font-size:.78rem;color:var(--muted);font-weight:700;">Cancellation locked (${o.orderStatus})</span>`}
       </div>
     </div>`;
   }).join("");
 }
 
-/* REVIEWS */
 function renderReviews() {
   document.getElementById("docGallery").innerHTML = FEEDBACK_DOCS.map(d => `
     <div class="doc-card"><img src="${d.img}" alt="${d.caption}"><span>${d.caption}</span></div>
   `).join("");
 
   const grid = document.getElementById("reviewsGrid");
-  if (state.reviews.length > 0) {
-    grid.innerHTML = state.reviews.map(r => `
+  const sorted = [...state.reviews].sort((a,b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  if (sorted.length > 0) {
+    grid.innerHTML = sorted.map(r => `
       <div class="rev-card">
         <div class="rev-head">
           <div class="rev-customer">
@@ -1652,27 +1715,37 @@ function renderReviews() {
 
 async function submitReview(e) {
   e.preventDefault();
+  if (!state.session) {
+    alert("Please sign in first to post a review.");
+    openAccountModal();
+    return;
+  }
   const file = document.getElementById("revPhoto").files[0];
   let photo = "";
   try {
-    photo = file ? await readFileAsDataURL(file) : "";
+    photo = file ? await compressImageFile(file) : "";
   } catch (err) {
     return alert(err.message);
   }
-  state.reviews.unshift({
-    product: document.getElementById("revProduct").value,
-    rating: Number(document.getElementById("revRating").value),
-    author: state.session ? state.session.name : "Customer",
-    comment: document.getElementById("revComment").value.trim(),
-    photo
-  });
-  document.getElementById("revComment").value = "";
-  document.getElementById("revPhoto").value = "";
-  document.getElementById("uploadPhotoName").textContent = "No file chosen";
-  save(); renderReviews();
+  try {
+    await addDoc(collection(db, "reviews"), {
+      product: document.getElementById("revProduct").value,
+      rating: Number(document.getElementById("revRating").value),
+      author: state.session.name || "Customer",
+      userUid: state.session.uid,
+      comment: document.getElementById("revComment").value.trim(),
+      photo,
+      createdAt: new Date().toLocaleString(),
+      createdAtMs: Date.now()
+    });
+    document.getElementById("revComment").value = "";
+    document.getElementById("revPhoto").value = "";
+    document.getElementById("uploadPhotoName").textContent = "No file chosen";
+  } catch (err) {
+    alert("Could not post review: " + (err.message || err));
+  }
 }
 
-/* ACCOUNT */
 function openAccountModal() {
   const s = state.session;
   document.getElementById("accTitle").textContent = s ? "My Account" : (authMode==="login"?"Sign In":"Register");
@@ -1694,49 +1767,86 @@ function openAccountModal() {
       <button class="btn btn-forest btn-block" type="submit">${authMode==="login"?"Sign In":"Create Account"}</button>
     </form>
     <p style="text-align:center;margin-top:12px;font-size:.85rem;">
-      <a href="javascript:void(0)" onclick="authMode=authMode==='login'?'register':'login';openAccountModal();" style="color:var(--forest);font-weight:700;">
+      <a href="javascript:void(0)" onclick="toggleAuthMode()" style="color:var(--forest);font-weight:700;">
         ${authMode==="login"?"Need an account? Register":"Already registered? Sign In"}
       </a>
     </p>`;
   openModal("accountModal");
 }
-function submitAuth(e) {
+
+function toggleAuthMode() {
+  authMode = authMode === "login" ? "register" : "login";
+  openAccountModal();
+}
+
+async function submitAuth(e) {
   e.preventDefault();
   const email = document.getElementById("auEmail").value.trim().toLowerCase();
   const pass = document.getElementById("auPass").value;
-  if (authMode === "register") {
-    if (state.users.some(u=>u.email===email)) return alert("Email already exists.");
-    const u = { name: document.getElementById("auName").value.trim(), email, pass, phone:"", address:"" };
-    state.users.push(u); state.session = u;
-  } else {
-    const found = state.users.find(u=>u.email===email && u.pass===pass);
-    if (!found) return alert("Invalid credentials.");
-    state.session = found;
+  try {
+    if (authMode === "register") {
+      const name = document.getElementById("auName").value.trim();
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const profile = {
+        uid: cred.user.uid,
+        name,
+        email,
+        phone: "",
+        address: "",
+        cart: [],
+        favorites: [],
+        createdAt: Date.now()
+      };
+      await setDoc(doc(db, "users", cred.user.uid), profile);
+      state.session = profile;
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+    closeModal("accountModal");
+  } catch (err) {
+    alert(err.message || "Authentication failed.");
   }
-  save(); syncUI(); closeModal("accountModal");
 }
-function updateProfile(e) {
-  e.preventDefault();
-  state.session.name = document.getElementById("upName").value.trim();
-  state.session.phone = document.getElementById("upPhone").value.trim();
-  state.session.address = document.getElementById("upAddr").value.trim();
-  const np = document.getElementById("upPass").value;
-  if (np) state.session.pass = np;
-  state.users = state.users.map(u=>u.email===state.session.email?state.session:u);
-  save(); syncUI(); alert("Profile updated.");
-}
-function logout() { state.session = null; save(); syncUI(); closeModal("accountModal"); goSlide("home", "homeSection"); }
 
-/* ADMIN */
+async function updateProfile(e) {
+  e.preventDefault();
+  if (!state.session) return;
+  const updated = {
+    name: document.getElementById("upName").value.trim(),
+    phone: document.getElementById("upPhone").value.trim(),
+    address: document.getElementById("upAddr").value.trim()
+  };
+  try {
+    await setDoc(doc(db, "users", state.session.uid), updated, { merge: true });
+    state.session = { ...state.session, ...updated };
+    syncUI();
+    alert("Profile updated.");
+  } catch (err) {
+    alert("Could not update profile: " + (err.message || err));
+  }
+}
+
+async function logout() {
+  try {
+    await signOut(auth);
+  } catch (err) {
+    console.warn(err);
+  }
+  closeModal("accountModal");
+  goSlide("home", "homeSection");
+}
+
 function switchAdminTab(tab, btn) {
   adminTab = tab;
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
   if (btn) btn.classList.add("active");
   renderAdmin();
 }
+
 function renderAdmin() {
-  const isAdmin = state.session && state.session.email === ADMIN_EMAIL;
-  document.getElementById("adminNav").style.display = isAdmin ? "inline" : "none";
+  const isAdmin = isAdminSession();
+  const adminNav = document.getElementById("adminNav");
+  if (adminNav) adminNav.style.display = isAdmin ? "inline" : "none";
   if (!isAdmin) return;
 
   renderAdminGmailAlert();
@@ -1768,13 +1878,13 @@ function renderAdmin() {
       <div class="table-wrap"><table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody>
         ${state.products.map(p=>`<tr>
           <td>${p.name}</td><td>${p.category}</td><td>${peso(p.price)}</td>
-          <td><input type="number" value="${p.stock}" style="width:70px;" onchange="updateStock('${p.id}',this.value)"></td>
-          <td><button class="btn btn-outline btn-sm" onclick="deleteProduct('${p.id}')">Delete</button></td>
+          <td><input type="number" value="${p.stock}" style="width:70px;" onchange="updateStock('${p.docId || p.id}',this.value)"></td>
+          <td><button class="btn btn-outline btn-sm" onclick="deleteProduct('${p.docId || p.id}')">Delete</button></td>
         </tr>`).join("")}
       </tbody></table></div>`;
   } else if (adminTab === "orders") {
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items & Total</th><th>Payment & Proof</th><th>Status</th></tr></thead><tbody>
-      ${state.orders.map((o,i)=>`<tr>
+      ${state.orders.map(o=>`<tr>
         <td><strong>#${o.id}</strong><br><small>${o.createdAt}</small></td>
         <td>${o.name}${o.fbName && o.fbName !== o.name ? `<br><small>FB: ${o.fbName}</small>` : ""}<br><small>📞 ${o.phone || "-"}<br>${o.address}</small></td>
         <td>${o.items.map(x=>`${x.name}×${x.qty}`).join("<br>")}<br><strong>${peso(o.total)}</strong></td>
@@ -1782,69 +1892,131 @@ function renderAdmin() {
           ${o.paymentMethod} — <strong>${o.paymentStatus}</strong>
           ${o.gcashRef?`<br><small>Ref: ${o.gcashRef}</small>`:""}
           ${o.proofData?`<br><img src="${o.proofData}" class="proof-thumb">`:""}
-          ${o.paymentStatus!=="Paid"?`<br><button class="btn btn-gold btn-sm" style="margin-top:4px;" onclick="verifyPayment(${i})">Verify / Mark Paid</button>`:""}
+          ${o.paymentStatus!=="Paid"?`<br><button class="btn btn-gold btn-sm" style="margin-top:4px;" onclick="verifyPayment('${o.docId}')">Verify / Mark Paid</button>`:""}
         </td>
         <td>
-          <select onchange="state.orders[${i}].orderStatus=this.value;save();renderAdmin();">
+          <select onchange="updateOrderStatus('${o.docId}',this.value)">
             ${["Pending","Processing","Shipped","Delivered","Cancelled"].map(s=>`<option ${o.orderStatus===s?"selected":""}>${s}</option>`).join("")}
           </select>
         </td>
-      </tr>`).join("")}
+      </tr>`).join("") || "<tr><td colspan='5'>No orders yet.</td></tr>"}
     </tbody></table></div>`;
   } else if (adminTab === "customers") {
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead><tbody>
-      ${state.users.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.phone||"-"}</td></tr>`).join("") || "<tr><td colspan=3>No registered users yet.</td></tr>"}
+      ${state.users.map(u=>`<tr><td>${u.name||"-"}</td><td>${u.email||"-"}</td><td>${u.phone||"-"}</td></tr>`).join("") || "<tr><td colspan=3>No registered users yet.</td></tr>"}
     </tbody></table></div>`;
   } else if (adminTab === "notifications") {
     const notifs = state.notifications || [];
-    const chats = state.supportChats || [];
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Type</th><th>Message & Conversation</th><th>Time</th><th>Action</th></tr></thead><tbody>
-      ${notifs.length ? notifs.map((n,i)=>{
+      ${notifs.length ? notifs.map(n=>{
         const isSupport = n.type === "Support Message" && n.userEmail;
-        const thread = isSupport ? chats.filter(c => c.userEmail === n.userEmail) : [];
+        const thread = isSupport ? state.supportChats.filter(c => c.userEmail === n.userEmail) : [];
         const threadHtml = isSupport ? `
           <div style="margin-top:8px;padding:8px 10px;background:var(--cream);border:1px solid var(--line);border-radius:10px;max-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;">
             ${thread.map(m => `<div style="font-size:.78rem;align-self:${m.sender==='admin'?'flex-end':'flex-start'};background:${m.sender==='admin'?'var(--forest)':'#fff'};color:${m.sender==='admin'?'#fff':'var(--ink)'};padding:4px 9px;border-radius:8px;border:1px solid var(--line);"><strong>${m.sender==='admin'?'Admin':(m.userName||'Customer')}:</strong> ${(m.text||'').replace(/</g,'&lt;')}</div>`).join("")}
           </div>
           <div style="display:flex;gap:6px;margin-top:8px;">
-            <input id="adminReply-${i}" placeholder="Type reply to customer..." style="flex:1;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;">
-            <button class="btn btn-forest btn-sm" type="button" onclick="sendAdminReply('${n.userEmail}','adminReply-${i}')">Send</button>
+            <input id="adminReply-${n.id}" placeholder="Type reply to customer..." style="flex:1;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;">
+            <button class="btn btn-forest btn-sm" type="button" onclick="sendAdminReply('${n.userEmail}','adminReply-${n.id}')">Send</button>
           </div>` : "";
         return `<tr>
           <td><strong>${n.type}</strong></td>
           <td>${n.text}${threadHtml}</td>
           <td><small>${n.createdAt}</small></td>
-          <td><button class="btn btn-outline btn-sm" onclick="state.notifications.splice(${i},1);save();renderAdmin();">Dismiss</button></td>
+          <td><button class="btn btn-outline btn-sm" onclick="dismissNotification('${n.id}')">Dismiss</button></td>
         </tr>`;
       }).join("") : "<tr><td colspan=4>No new notifications yet.</td></tr>"}
     </tbody></table></div>`;
   } else {
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Code</th><th>Discount</th><th>Min Spend</th><th>Status</th></tr></thead><tbody>
-      ${state.discounts.map((d,i)=>`<tr><td><strong>${d.code}</strong></td><td>${d.percent}%</td><td>${peso(d.minSpend)}</td><td><button class="btn btn-outline btn-sm" onclick="state.discounts[${i}].active=!state.discounts[${i}].active;save();renderAdmin();">${d.active?"Active":"Disabled"}</button></td></tr>`).join("")}
+      ${state.discounts.map(d=>`<tr><td><strong>${d.code}</strong></td><td>${d.percent}%</td><td>${peso(d.minSpend)}</td><td><button class="btn btn-outline btn-sm" onclick="toggleDiscount('${d.docId}',${d.active})">${d.active?"Active":"Disabled"}</button></td></tr>`).join("")}
     </tbody></table></div>`;
   }
   const nBadge = document.getElementById("adminNotifBadge");
   if (nBadge) nBadge.textContent = (state.notifications || []).length;
 }
+
 async function addProductAdmin(e) {
   e.preventDefault();
   const file = document.getElementById("npImgFile").files[0];
-  const img = file ? await readFileAsDataURL(file) : (document.getElementById("npImgUrl").value.trim() || "carbonara.jpg");
-  state.products.unshift({
-    id:"p"+Date.now(), name:document.getElementById("npName").value.trim(),
-    category:document.getElementById("npCat").value, price:Number(document.getElementById("npPrice").value),
-    stock:Number(document.getElementById("npStock").value), desc:document.getElementById("npDesc").value.trim(), img
-  });
-  save(); renderProducts(); renderAdmin();
+  let img = document.getElementById("npImgUrl").value.trim() || "carbonara.jpg";
+  if (file) {
+    try {
+      img = await compressImageFile(file, 800, 0.75);
+    } catch (err) {
+      return alert(err.message);
+    }
+  }
+  try {
+    await addDoc(collection(db, "products"), {
+      id: "p" + Date.now(),
+      name: document.getElementById("npName").value.trim(),
+      category: document.getElementById("npCat").value,
+      price: Number(document.getElementById("npPrice").value),
+      stock: Number(document.getElementById("npStock").value),
+      desc: document.getElementById("npDesc").value.trim(),
+      img
+    });
+  } catch (err) {
+    alert("Could not save product: " + (err.message || err));
+  }
 }
-function updateStock(id, val) { const p = state.products.find(x=>x.id===id); if(p){ p.stock=Math.max(0,Number(val)); save(); renderProducts(); } }
-function deleteProduct(id) { state.products = state.products.filter(x=>x.id!==id); save(); renderProducts(); renderAdmin(); }
-function verifyPayment(i) { state.orders[i].paymentStatus = "Paid"; if (state.orders[i].orderStatus==="Pending") state.orders[i].orderStatus="Processing"; save(); renderAdmin(); }
+
+async function updateStock(docId, val) {
+  try {
+    await updateDoc(doc(db, "products", docId), { stock: Math.max(0, Number(val)) });
+  } catch (err) {
+    alert("Could not update stock: " + (err.message || err));
+  }
+}
+
+async function deleteProduct(docId) {
+  try {
+    await deleteDoc(doc(db, "products", docId));
+  } catch (err) {
+    alert("Could not delete product: " + (err.message || err));
+  }
+}
+
+async function verifyPayment(docId) {
+  const order = state.orders.find(o => o.docId === docId);
+  const patch = { paymentStatus: "Paid" };
+  if (order && order.orderStatus === "Pending") patch.orderStatus = "Processing";
+  try {
+    await updateDoc(doc(db, "orders", docId), patch);
+  } catch (err) {
+    alert("Could not verify payment: " + (err.message || err));
+  }
+}
+
+async function updateOrderStatus(docId, val) {
+  try {
+    await updateDoc(doc(db, "orders", docId), { orderStatus: val });
+  } catch (err) {
+    alert("Could not update status: " + (err.message || err));
+  }
+}
+
+async function dismissNotification(id) {
+  try {
+    await deleteDoc(doc(db, "notifications", id));
+  } catch (err) {
+    alert("Could not dismiss notification: " + (err.message || err));
+  }
+}
+
+async function toggleDiscount(docId, currentActive) {
+  try {
+    await updateDoc(doc(db, "discounts", docId), { active: !currentActive });
+  } catch (err) {
+    alert("Could not update discount: " + (err.message || err));
+  }
+}
 
 function renderAdminGmailAlert() {
   const box = document.getElementById("adminGmailAlert");
   if (!box) return;
-  const isAdmin = state.session && state.session.email === ADMIN_EMAIL;
+  const isAdmin = isAdminSession();
   const alerts = (state.gmailAlerts || []).filter(a => !a.seen);
   if (!isAdmin || !alerts.length) {
     box.style.display = "none";
@@ -1852,10 +2024,6 @@ function renderAdminGmailAlert() {
     return;
   }
   const latest = alerts[0];
-  const emailInfo = state.lastEmailNotify;
-  const statusNote = emailInfo && emailInfo.sent
-    ? " <small>(Auto-email sent via EmailJS)</small>"
-    : " <small>(Add EmailJS keys in code for auto-push to Gmail app)</small>";
   box.style.display = "flex";
   box.style.justifyContent = "space-between";
   box.style.alignItems = "center";
@@ -1863,37 +2031,220 @@ function renderAdminGmailAlert() {
   box.style.flexWrap = "wrap";
   box.innerHTML = `
     <div>
-      <strong>Gmail Alert (${ADMIN_EMAIL}):</strong> ${alerts.length} new order${alerts.length > 1 ? "s" : ""} received — latest: <strong>#${latest.orderId}</strong> from ${latest.customer} (${latest.total}, ${latest.method}).${statusNote}
+      <strong>Gmail Alert (${ADMIN_EMAIL}):</strong> ${alerts.length} new order${alerts.length > 1 ? "s" : ""} received — latest: <strong>#${latest.orderId}</strong> from ${latest.customer} (${latest.total}, ${latest.method}).
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn btn-forest btn-sm" href="${latest.gmailUrl}">Open Gmail Draft</a>
       <button class="btn btn-outline btn-sm" type="button" onclick="markGmailAlertsSeen()">Mark as Read</button>
     </div>`;
 }
-function markGmailAlertsSeen() {
-  (state.gmailAlerts || []).forEach(a => a.seen = true);
-  save();
-  renderAdminGmailAlert();
+
+async function markGmailAlertsSeen() {
+  const unseen = (state.gmailAlerts || []).filter(a => !a.seen);
+  for (const a of unseen) {
+    await updateDoc(doc(db, "gmailAlerts", a.id), { seen: true }).catch(console.warn);
+  }
 }
 
 function syncBadges() {
   document.getElementById("cartCount").textContent = state.cart.reduce((s,c)=>s+c.qty,0);
   document.getElementById("favCount").textContent = state.favorites.length;
 }
+
 function syncUI() {
-  document.getElementById("accountBtn").textContent = state.session ? state.session.name.split(" ")[0] : "My Account";
+  const btn = document.getElementById("accountBtn");
+  if (btn) btn.textContent = state.session ? (state.session.name || "Account").split(" ")[0] : "My Account";
   const adminSlideActive = document.getElementById("slide-admin")?.classList.contains("active");
-  const isAdmin = state.session && state.session.email === ADMIN_EMAIL;
+  const isAdmin = isAdminSession();
   document.body.classList.toggle("admin-mode", Boolean(adminSlideActive && isAdmin));
+  const adminNav = document.getElementById("adminNav");
+  if (adminNav) adminNav.style.display = isAdmin ? "inline" : "none";
   syncBadges();
   renderAdmin();
   renderAdminGmailAlert();
   renderSupportChat();
 }
 
+async function ensureSeedData() {
+  try {
+    const prodSnap = await getDocs(collection(db, "products"));
+    if (prodSnap.empty) {
+      for (const p of DEFAULT_PRODUCTS) {
+        await setDoc(doc(db, "products", p.id), p);
+      }
+    }
+    const discSnap = await getDocs(collection(db, "discounts"));
+    if (discSnap.empty) {
+      for (const d of DEFAULT_DISCOUNTS) {
+        await addDoc(collection(db, "discounts"), d);
+      }
+    }
+  } catch (err) {
+    console.warn("Seed skipped:", err);
+  }
+}
+
+function detachListeners() {
+  unsubs.forEach(u => { try { u(); } catch {} });
+  unsubs = [];
+}
+
+function attachPublicListeners() {
+  const u1 = onSnapshot(collection(db, "products"), snap => {
+    state.products = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+    renderProducts();
+    renderAdmin();
+  }, err => console.warn("products:", err));
+
+  const u2 = onSnapshot(collection(db, "reviews"), snap => {
+    state.reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderReviews();
+  }, err => console.warn("reviews:", err));
+
+  const u3 = onSnapshot(collection(db, "discounts"), snap => {
+    state.discounts = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+    renderAdmin();
+  }, err => console.warn("discounts:", err));
+
+  unsubs.push(u1, u2, u3);
+}
+
+function attachCustomerListeners(profile) {
+  const uOrders = onSnapshot(
+    query(collection(db, "orders"), where("userUid", "==", profile.uid)),
+    snap => {
+      state.orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+        .sort((a,b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      renderTrackOrders();
+    },
+    err => console.warn("customer orders:", err)
+  );
+
+  const uChats = onSnapshot(
+    query(collection(db, "supportChats"), where("userUid", "==", profile.uid)),
+    snap => {
+      state.supportChats = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a,b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+      renderSupportChat();
+    },
+    err => console.warn("customer chats:", err)
+  );
+
+  unsubs.push(uOrders, uChats);
+}
+
+function attachAdminListeners() {
+  const uOrders = onSnapshot(collection(db, "orders"), snap => {
+    state.orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+      .sort((a,b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    renderTrackOrders();
+    renderAdmin();
+    renderAdminGmailAlert();
+  }, err => console.warn("admin orders:", err));
+
+  const uUsers = onSnapshot(collection(db, "users"), snap => {
+    state.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (adminTab === "customers") renderAdmin();
+  }, err => console.warn("admin users:", err));
+
+  const uNotifs = onSnapshot(collection(db, "notifications"), snap => {
+    state.notifications = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a,b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    renderAdmin();
+  }, err => console.warn("admin notifications:", err));
+
+  const uAlerts = onSnapshot(collection(db, "gmailAlerts"), snap => {
+    state.gmailAlerts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a,b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    renderAdminGmailAlert();
+  }, err => console.warn("admin gmailAlerts:", err));
+
+  const uChats = onSnapshot(collection(db, "supportChats"), snap => {
+    state.supportChats = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a,b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+    renderSupportChat();
+    if (adminTab === "notifications") renderAdmin();
+  }, err => console.warn("admin supportChats:", err));
+
+  unsubs.push(uOrders, uUsers, uNotifs, uAlerts, uChats);
+}
+
+attachPublicListeners();
+
+onAuthStateChanged(auth, async (user) => {
+  detachListeners();
+  attachPublicListeners();
+
+  if (!user) {
+    state.session = null;
+    state.cart = [];
+    state.favorites = [];
+    state.orders = [];
+    state.notifications = [];
+    state.gmailAlerts = [];
+    state.supportChats = [];
+    syncUI();
+    renderCart();
+    renderTrackOrders();
+    renderSupportChat();
+    return;
+  }
+
+  const email = (user.email || "").toLowerCase();
+  const userRef = doc(db, "users", user.uid);
+  let profile;
+  try {
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      profile = { uid: user.uid, ...snap.data() };
+    } else {
+      profile = {
+        uid: user.uid,
+        name: user.displayName || email.split("@")[0],
+        email,
+        phone: "",
+        address: "",
+        cart: [],
+        favorites: [],
+        createdAt: Date.now()
+      };
+      await setDoc(userRef, profile);
+    }
+  } catch (err) {
+    console.warn("load profile:", err);
+    profile = { uid: user.uid, name: email.split("@")[0], email, phone: "", address: "" };
+  }
+
+  state.session = profile;
+  state.cart = Array.isArray(profile.cart) ? profile.cart : [];
+  state.favorites = Array.isArray(profile.favorites) ? profile.favorites : [];
+
+  if (isAdminEmail(email)) {
+    await ensureSeedData();
+    attachAdminListeners();
+  } else {
+    attachCustomerListeners(profile);
+  }
+
+  syncUI();
+  renderCart();
+  renderCheckout();
+  renderTrackOrders();
+  renderSupportChat();
+});
+
 document.getElementById("revPhoto")?.addEventListener("change", function() {
   const nameEl = document.getElementById("uploadPhotoName");
   if (nameEl) nameEl.textContent = this.files.length ? this.files[0].name : "No file chosen";
+});
+
+Object.assign(window, {
+  goSlide, scrollToFooter, openModal, closeModal, renderFavorites, renderCart,
+  openAccountModal, openCheckoutModal, renderProducts, setCardQty, addToCart,
+  toggleFavorite, changeCartQty, toggleGcashFields, checkoutOrder, submitReview,
+  cancelCustomerOrder, switchAdminTab, addProductAdmin, updateStock, deleteProduct,
+  verifyPayment, updateOrderStatus, dismissNotification, toggleDiscount, markGmailAlertsSeen,
+  updateProfile, logout, submitAuth, toggleAuthMode, toggleSupportPanel, sendSupportMessage, sendAdminReply
 });
 
 renderProducts();
