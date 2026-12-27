@@ -1138,6 +1138,7 @@ let state = {
 
 let cardQty = {};
 let authMode = "login";
+let accView = "choice";
 let adminTab = "products";
 let toastTimer = null;
 let unsubs = [];
@@ -1833,40 +1834,67 @@ async function submitReview(e) {
   }
 }
 
+/* ===== ACCOUNT FLOW: CHOICE -> GOOGLE o EMAIL ===== */
 function openAccountModal() {
   const s = state.session;
-  document.getElementById("accTitle").textContent = s ? "My Account" : (authMode==="login"?"Sign In":"Register");
-  document.getElementById("accBody").innerHTML = s ? `
-    <p><strong>${s.name}</strong> (${s.email})</p>
-    <form onsubmit="updateProfile(event)" style="margin-top:12px;">
-      <div class="form-group"><label>Full Name</label><input id="upName" value="${s.name||''}" required></div>
-      <div class="form-group"><label>Phone</label><input id="upPhone" value="${s.phone||''}" required></div>
-      <div class="form-group"><label>Address</label><textarea id="upAddr" rows="2" required>${s.address||''}</textarea></div>
-      <div class="form-group"><label>New Password (optional)</label><input type="password" id="upPass" minlength="6"></div>
-      <button class="btn btn-forest btn-block" type="submit">Save Profile</button>
-    </form>
-    <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="logout()">Logout</button>
-  ` : `
-    <button class="btn btn-outline btn-block" type="button" onclick="handleGoogleSignIn()" style="margin-bottom:12px; font-weight:700;">
-      🌐 Continue with Google
-    </button>
-    <div style="text-align:center; font-size:.8rem; color:var(--muted); margin-bottom:10px;">— or use email —</div>
-    <form onsubmit="submitAuth(event)">
-      ${authMode==="register"?`<div class="form-group"><label>Full Name</label><input id="auName" required></div>`:""}
-      <div class="form-group"><label>Email</label><input type="email" id="auEmail" required placeholder="savory.hobhr@gmail.com for Admin"></div>
-      <div class="form-group"><label>Password</label><input type="password" id="auPass" required minlength="6"></div>
-      <button class="btn btn-forest btn-block" type="submit">${authMode==="login"?"Sign In":"Create Account"}</button>
-    </form>
-    <p style="text-align:center;margin-top:12px;font-size:.85rem;">
-      <a href="javascript:void(0)" onclick="toggleAuthMode()" style="color:var(--forest);font-weight:700;">
-        ${authMode==="login"?"Need an account? Register":"Already registered? Sign In"}
-      </a>
-    </p>`;
+  if (s) {
+    document.getElementById("accTitle").textContent = "My Account";
+    document.getElementById("accBody").innerHTML = `
+      <p><strong>${s.name}</strong> (${s.email})</p>
+      <form onsubmit="updateProfile(event)" style="margin-top:12px;">
+        <div class="form-group"><label>Full Name</label><input id="upName" value="${s.name||''}" required></div>
+        <div class="form-group"><label>Phone</label><input id="upPhone" value="${s.phone||''}" required></div>
+        <div class="form-group"><label>Address</label><textarea id="upAddr" rows="2" required>${s.address||''}</textarea></div>
+        <div class="form-group"><label>New Password (optional)</label><input type="password" id="upPass" minlength="6"></div>
+        <button class="btn btn-forest btn-block" type="submit">Save Profile</button>
+      </form>
+      <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="logout()">Logout</button>`;
+  } else if (accView === "choice") {
+    document.getElementById("accTitle").textContent = "Sign In / Register";
+    document.getElementById("accBody").innerHTML = `
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px;text-align:center;">Pumili ng paraan para mag-sign in o gumawa ng account.</p>
+      <button class="btn btn-outline btn-block" type="button" onclick="handleGoogleSignIn()" style="margin-bottom:14px; font-weight:700; padding:12px;">
+        🌐 Continue with Google
+      </button>
+      <div style="text-align:center; font-size:.8rem; color:var(--muted); margin:10px 0;">— or use email —</div>
+      <button class="btn btn-forest btn-block" type="button" onclick="showEmailForm('login')" style="padding:12px;">
+        ✉️ Continue with Email
+      </button>`;
+  } else {
+    document.getElementById("accTitle").textContent = authMode === "login" ? "Sign In with Email" : "Register with Email";
+    document.getElementById("accBody").innerHTML = `
+      <button type="button" onclick="showAccountChoice()" style="background:none;border:none;color:var(--forest);font-weight:700;font-size:.82rem;cursor:pointer;margin-bottom:12px;padding:0;">
+        ← Back to options
+      </button>
+      <form onsubmit="submitAuth(event)">
+        ${authMode === "register" ? `<div class="form-group"><label>Full Name</label><input id="auName" required></div>` : ""}
+        <div class="form-group"><label>Email</label><input type="email" id="auEmail" required placeholder="savory.hobhr@gmail.com for Admin"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="auPass" required minlength="6"></div>
+        <button class="btn btn-forest btn-block" type="submit">${authMode === "login" ? "Sign In" : "Create Account"}</button>
+      </form>
+      <p style="text-align:center;margin-top:12px;font-size:.85rem;">
+        <a href="javascript:void(0)" onclick="toggleAuthMode()" style="color:var(--forest);font-weight:700;">
+          ${authMode === "login" ? "Need an account? Register" : "Already registered? Sign In"}
+        </a>
+      </p>`;
+  }
   openModal("accountModal");
+}
+
+function showAccountChoice() {
+  accView = "choice";
+  openAccountModal();
+}
+
+function showEmailForm(mode = "login") {
+  accView = "email";
+  authMode = mode;
+  openAccountModal();
 }
 
 function toggleAuthMode() {
   authMode = authMode === "login" ? "register" : "login";
+  accView = "email";
   openAccountModal();
 }
 
@@ -1874,6 +1902,7 @@ async function handleGoogleSignIn() {
   const provider = new GoogleAuthProvider();
   try {
     await signInWithPopup(auth, provider);
+    accView = "choice";
     closeModal("accountModal");
   } catch (err) {
     if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
@@ -1905,6 +1934,7 @@ async function submitAuth(e) {
     } else {
       await signInWithEmailAndPassword(auth, email, pass);
     }
+    accView = "choice";
     closeModal("accountModal");
   } catch (err) {
     alert(err.message || "Authentication failed.");
@@ -1935,6 +1965,8 @@ async function logout() {
   } catch (err) {
     console.warn(err);
   }
+  accView = "choice";
+  authMode = "login";
   closeModal("accountModal");
   goSlide("home", "homeSection");
 }
@@ -2122,7 +2154,6 @@ async function toggleDiscount(docId, currentActive) {
   }
 }
 
-/* ===== RESET ORDERS & REVIEWS ONLY (admin) ===== */
 async function resetOrdersAndReviews() {
   const [ordersSnap, reviewsSnap] = await Promise.all([
     getDocs(collection(db, "orders")),
@@ -2415,7 +2446,8 @@ Object.assign(window, {
   cancelCustomerOrder, switchAdminTab, addProductAdmin, updateStock, deleteProduct,
   verifyPayment, updateOrderStatus, dismissNotification, toggleDiscount, markGmailAlertsSeen,
   updateProfile, logout, submitAuth, toggleAuthMode, toggleSupportPanel, sendSupportMessage,
-  sendAdminReply, manualResetOrdersAndReviews, handleAdminTyping, handleGoogleSignIn
+  sendAdminReply, manualResetOrdersAndReviews, handleAdminTyping, handleGoogleSignIn,
+  showAccountChoice, showEmailForm
 });
 
 renderProducts();
