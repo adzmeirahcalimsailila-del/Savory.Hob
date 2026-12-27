@@ -455,6 +455,7 @@
     letter-spacing: .5px;
     text-transform: uppercase;
   }
+  .admin-banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
   .stat-box {
     position: relative;
@@ -675,6 +676,33 @@
   .wide-card .upload-photo-btn:hover {
     color: #FFFFFF !important;
   }
+
+  /* Typing indicator (three dots) */
+  .typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    align-self: flex-start;
+    width: fit-content;
+  }
+  .typing-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--forest);
+    opacity: .4;
+    animation: typingDot 1.2s infinite ease-in-out;
+  }
+  .typing-indicator span:nth-child(2) { animation-delay: .2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: .4s; }
+  @keyframes typingDot {
+    0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
 </style>
 </head>
 <body>
@@ -892,7 +920,10 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
           <h2>Admin Dashboard — savory.hob</h2>
           <p>Manage products, inventory, orders, GCash verifications, customers, and discounts.</p>
         </div>
-        <span class="admin-chip">✦ Owner Control Panel</span>
+        <div class="admin-banner-actions">
+          <span class="admin-chip">✦ Owner Control Panel</span>
+          <button class="btn btn-outline btn-sm" type="button" onclick="manualResetOrdersAndReviews()">🗑 Reset Orders & Reviews</button>
+        </div>
       </div>
       <div id="adminGmailAlert" class="notice" style="display:none;margin-bottom:16px;"></div>
       <div class="admin-stats" id="adminStats"></div>
@@ -920,9 +951,9 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
       </div>
       <div>
         <h4>Contact Us</h4>
-        <p>Facebook: <a href="https://facebook.com/Savory.Hob" target="_blank" rel="noopener">Savory.Hob</a></p>
+        <p>Facebook: <a href="https://www.facebook.com/people/SavoryHob/61563837691824/" target="_blank" rel="noopener">Savory.Hob</a></p>
         <p>Number: <strong>0994-373-8661</strong></p>
-        <p>Gmail: <a href="mailto:savory.hobhr@gmail.com">savory.hobhr@gmail.com</a></p>
+        <p>Gmail: <a href="mailto:rcmguiapar@gmail.com">rcmguiapar@gmail.com</a></p>
       </div>
     </div>
     <p style="text-align:center;margin-top:20px;opacity:.75;font-size:.82rem;">© 2026 savory.hob. All rights reserved.</p>
@@ -1006,7 +1037,7 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
       <button class="btn btn-forest btn-sm" type="submit">Send</button>
     </div>
     <div class="support-links">
-      <a href="https://facebook.com/Savory.Hob" target="_blank" rel="noopener">Direct FB Chat</a>
+      <a href="https://www.facebook.com/people/SavoryHob/61563837691824/" target="_blank" rel="noopener">Direct FB Chat</a>
       <span>•</span>
       <a href="sms:09943738661">SMS 0994-373-8661</a>
     </div>
@@ -1017,7 +1048,7 @@ This may be a small business, but it is built with gratitude, sincerity, and lov
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
-  onSnapshot, query, where, getDocs, getDoc, increment
+  onSnapshot, query, where, getDocs, getDoc, increment, writeBatch
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
@@ -1099,6 +1130,8 @@ let state = {
   notifications: [],
   gmailAlerts: [],
   supportChats: [],
+  typingStatus: null,
+  typingStatuses: [],
   lastEmailNotify: null
 };
 
@@ -1107,6 +1140,8 @@ let authMode = "login";
 let adminTab = "products";
 let toastTimer = null;
 let unsubs = [];
+let typingTimer = null;
+let adminTypingTimers = {};
 
 document.getElementById("homeSection").style.backgroundImage = `url('${HERO_BG_URL}')`;
 document.getElementById("homeSection").style.backgroundPosition = "center 35%";
@@ -1541,6 +1576,42 @@ function getCurrentChatEmail() {
   return state.session ? state.session.email : "guest";
 }
 
+function isFreshTyping(ts) {
+  return ts && (Date.now() - ts < 5000);
+}
+
+async function setCustomerTyping(isTyping) {
+  if (!state.session || !state.session.uid) return;
+  try {
+    await setDoc(doc(db, "typingStatus", state.session.uid), {
+      userUid: state.session.uid,
+      userEmail: state.session.email || "",
+      userName: state.session.name || "Customer",
+      customerTyping: isTyping,
+      updatedAt: Date.now()
+    }, { merge: true });
+  } catch (err) {}
+}
+
+async function setAdminTyping(userUid, isTyping) {
+  if (!userUid) return;
+  try {
+    await setDoc(doc(db, "typingStatus", userUid), {
+      adminTyping: isTyping,
+      updatedAt: Date.now()
+    }, { merge: true });
+  } catch (err) {}
+}
+
+function handleAdminTyping(userUid) {
+  if (!userUid) return;
+  setAdminTyping(userUid, true);
+  clearTimeout(adminTypingTimers[userUid]);
+  adminTypingTimers[userUid] = setTimeout(() => {
+    setAdminTyping(userUid, false);
+  }, 1500);
+}
+
 function renderSupportChat() {
   const body = document.getElementById("supportMessages");
   if (!body) return;
@@ -1557,6 +1628,12 @@ function renderSupportChat() {
       html += `<div class="chat-msg bot"><strong style="font-size:.72rem;color:var(--forest);display:block;margin-bottom:2px;">Admin</strong>${safeText}</div>`;
     }
   });
+
+  const ts = state.typingStatus;
+  if (ts && ts.adminTyping && isFreshTyping(ts.updatedAt)) {
+    html += `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+  }
+
   body.innerHTML = html;
   body.scrollTop = body.scrollHeight;
 }
@@ -1581,6 +1658,9 @@ async function sendSupportMessage(e) {
   const text = (input.value || "").trim();
   if (!text) return;
   input.value = "";
+
+  clearTimeout(typingTimer);
+  setCustomerTyping(false);
 
   const senderName = state.session.name || "Customer";
   const now = new Date().toLocaleString();
@@ -1618,9 +1698,15 @@ async function sendAdminReply(userEmail, inputId) {
 
   const now = new Date().toLocaleString();
   const existing = state.supportChats.find(m => m.userEmail === userEmail);
+  const targetUid = existing?.userUid || state.users.find(u => u.email === userEmail)?.uid || "";
+  if (targetUid) {
+    clearTimeout(adminTypingTimers[targetUid]);
+    setAdminTyping(targetUid, false);
+  }
+
   try {
     await addDoc(collection(db, "supportChats"), {
-      userUid: existing?.userUid || "",
+      userUid: targetUid,
       userEmail,
       userName: existing?.userName || userEmail,
       sender: "admin",
@@ -1910,13 +1996,19 @@ function renderAdmin() {
     box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Type</th><th>Message & Conversation</th><th>Time</th><th>Action</th></tr></thead><tbody>
       ${notifs.length ? notifs.map(n=>{
         const isSupport = n.type === "Support Message" && n.userEmail;
-        const thread = isSupport ? state.supportChats.filter(c => c.userEmail === n.userEmail) : [];
+        const thread = isSupport ? state.supportChats.filter(c => c.userEmail === n.userEmail || (n.userUid && c.userUid === n.userUid)) : [];
+        const targetUid = n.userUid || state.users.find(u => u.email === n.userEmail)?.uid || state.supportChats.find(c => c.userEmail === n.userEmail)?.userUid || "";
+        const tsObj = state.typingStatuses.find(t => t.id === targetUid || (t.userEmail && n.userEmail && t.userEmail === n.userEmail));
+        const customerTypingHtml = (tsObj && tsObj.customerTyping && isFreshTyping(tsObj.updatedAt))
+          ? `<div class="typing-indicator" style="margin-top:4px;"><span></span><span></span><span></span></div>`
+          : "";
         const threadHtml = isSupport ? `
           <div style="margin-top:8px;padding:8px 10px;background:var(--cream);border:1px solid var(--line);border-radius:10px;max-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;">
             ${thread.map(m => `<div style="font-size:.78rem;align-self:${m.sender==='admin'?'flex-end':'flex-start'};background:${m.sender==='admin'?'var(--forest)':'#fff'};color:${m.sender==='admin'?'#fff':'var(--ink)'};padding:4px 9px;border-radius:8px;border:1px solid var(--line);"><strong>${m.sender==='admin'?'Admin':(m.userName||'Customer')}:</strong> ${(m.text||'').replace(/</g,'&lt;')}</div>`).join("")}
+            ${customerTypingHtml}
           </div>
           <div style="display:flex;gap:6px;margin-top:8px;">
-            <input id="adminReply-${n.id}" placeholder="Type reply to customer..." style="flex:1;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;">
+            <input id="adminReply-${n.id}" placeholder="Type reply to customer..." style="flex:1;padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;" oninput="handleAdminTyping('${targetUid}')">
             <button class="btn btn-forest btn-sm" type="button" onclick="sendAdminReply('${n.userEmail}','adminReply-${n.id}')">Send</button>
           </div>` : "";
         return `<tr>
@@ -2010,6 +2102,45 @@ async function toggleDiscount(docId, currentActive) {
     await updateDoc(doc(db, "discounts", docId), { active: !currentActive });
   } catch (err) {
     alert("Could not update discount: " + (err.message || err));
+  }
+}
+
+/* ===== RESET ORDERS & REVIEWS ONLY (admin) ===== */
+async function resetOrdersAndReviews() {
+  const [ordersSnap, reviewsSnap] = await Promise.all([
+    getDocs(collection(db, "orders")),
+    getDocs(collection(db, "reviews"))
+  ]);
+
+  const allDocs = [...ordersSnap.docs, ...reviewsSnap.docs];
+  for (let i = 0; i < allDocs.length; i += 450) {
+    const batch = writeBatch(db);
+    allDocs.slice(i, i + 450).forEach(d => batch.delete(d.ref));
+    await batch.commit();
+  }
+  return { ordersDeleted: ordersSnap.size, reviewsDeleted: reviewsSnap.size };
+}
+
+async function autoResetOrdersAndReviewsOnce() {
+  if (!isAdminSession()) return;
+  const flagKey = "sh_reset_orders_reviews_v1";
+  if (localStorage.getItem(flagKey) === "1") return;
+  try {
+    await resetOrdersAndReviews();
+    localStorage.setItem(flagKey, "1");
+  } catch (err) {
+    console.warn("Auto reset failed:", err);
+  }
+}
+
+async function manualResetOrdersAndReviews() {
+  if (!isAdminSession()) return;
+  if (!confirm("Delete ALL orders and reviews? Accounts/products/notifications will not be affected.")) return;
+  try {
+    const res = await resetOrdersAndReviews();
+    alert(`Reset complete.\nOrders deleted: ${res.ordersDeleted}\nReviews deleted: ${res.reviewsDeleted}`);
+  } catch (err) {
+    alert("Reset failed: " + (err.message || err));
   }
 }
 
@@ -2130,7 +2261,12 @@ function attachCustomerListeners(profile) {
     err => console.warn("customer chats:", err)
   );
 
-  unsubs.push(uOrders, uChats);
+  const uTyping = onSnapshot(doc(db, "typingStatus", profile.uid), snap => {
+    state.typingStatus = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+    renderSupportChat();
+  }, err => console.warn("customer typing:", err));
+
+  unsubs.push(uOrders, uChats, uTyping);
 }
 
 function attachAdminListeners() {
@@ -2166,7 +2302,12 @@ function attachAdminListeners() {
     if (adminTab === "notifications") renderAdmin();
   }, err => console.warn("admin supportChats:", err));
 
-  unsubs.push(uOrders, uUsers, uNotifs, uAlerts, uChats);
+  const uTyping = onSnapshot(collection(db, "typingStatus"), snap => {
+    state.typingStatuses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (adminTab === "notifications") renderAdmin();
+  }, err => console.warn("admin typing:", err));
+
+  unsubs.push(uOrders, uUsers, uNotifs, uAlerts, uChats, uTyping);
 }
 
 attachPublicListeners();
@@ -2183,6 +2324,8 @@ onAuthStateChanged(auth, async (user) => {
     state.notifications = [];
     state.gmailAlerts = [];
     state.supportChats = [];
+    state.typingStatus = null;
+    state.typingStatuses = [];
     syncUI();
     renderCart();
     renderTrackOrders();
@@ -2222,6 +2365,7 @@ onAuthStateChanged(auth, async (user) => {
   if (isAdminEmail(email)) {
     await ensureSeedData();
     attachAdminListeners();
+    await autoResetOrdersAndReviewsOnce();
   } else {
     attachCustomerListeners(profile);
   }
@@ -2238,13 +2382,23 @@ document.getElementById("revPhoto")?.addEventListener("change", function() {
   if (nameEl) nameEl.textContent = this.files.length ? this.files[0].name : "No file chosen";
 });
 
+document.getElementById("supportInput")?.addEventListener("input", function() {
+  if (!state.session) return;
+  setCustomerTyping(true);
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => {
+    setCustomerTyping(false);
+  }, 1500);
+});
+
 Object.assign(window, {
   goSlide, scrollToFooter, openModal, closeModal, renderFavorites, renderCart,
   openAccountModal, openCheckoutModal, renderProducts, setCardQty, addToCart,
   toggleFavorite, changeCartQty, toggleGcashFields, checkoutOrder, submitReview,
   cancelCustomerOrder, switchAdminTab, addProductAdmin, updateStock, deleteProduct,
   verifyPayment, updateOrderStatus, dismissNotification, toggleDiscount, markGmailAlertsSeen,
-  updateProfile, logout, submitAuth, toggleAuthMode, toggleSupportPanel, sendSupportMessage, sendAdminReply
+  updateProfile, logout, submitAuth, toggleAuthMode, toggleSupportPanel, sendSupportMessage,
+  sendAdminReply, manualResetOrdersAndReviews, handleAdminTyping
 });
 
 renderProducts();
